@@ -18,6 +18,41 @@ nav{height:70px;display:flex;align-items:center;justify-content:space-between}
 .logo{font-weight:900;letter-spacing:-.06em;font-size:1.2rem}
 .logo b{color:#168b68}
 .links{display:flex;gap:25px}
+  .theme-toggle{
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:50%;
+  background:#fff;
+  color:var(--ink);
+  font-size:1.2rem;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  transition:.25s ease;
+}
+.theme-toggle:hover{
+  transform:rotate(15deg);
+  border-color:var(--mint);
+}
+  :root[data-theme="dark"]{
+  --ink:#edf4ff;
+  --muted:#aab8ca;
+  --mint:#62e2b7;
+  --navy:#080f1c;
+  --paper:#0b1220;
+  --line:#263449;
+}
+
+:root[data-theme="dark"] header{
+  background:#101a2bef;
+}
+
+:root[data-theme="dark"] .theme-toggle{
+  background:#152238;
+  color:#fff;
+  border-color:#34445b;
+}
 .links a{color:var(--muted);text-decoration:none;font-size:.92rem}
 .hero{background:radial-gradient(circle at 80% 15%,#62e2b72b,transparent 32%),linear-gradient(130deg,#101a2b,#193b45);color:white;padding:85px 0}
 .hero-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:50px;align-items:center}
@@ -180,6 +215,7 @@ section{padding:55px 0}
 <a href="#skills">Skills</a>
 <a href="#contact">Contact</a>
 </div>
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
 </nav>
 </div>
 </header>
@@ -584,7 +620,31 @@ Asaba, Delta State, Nigeria
 </footer>
 
 <script>
-document.getElementById('year').textContent=new Date().getFullYear()
+document.getElementById('year').textContent=new Date().getFullYear();
+
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('lucky-theme') || 'light';
+
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+themeToggle.setAttribute(
+  'aria-label',
+  savedTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+);
+
+themeToggle.addEventListener('click', function(){
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+
+  document.documentElement.setAttribute('data-theme', newTheme);
+  localStorage.setItem('lucky-theme', newTheme);
+
+  themeToggle.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+  themeToggle.setAttribute(
+    'aria-label',
+    newTheme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+});
 </script>
 
 </body>
