@@ -94,6 +94,62 @@ color:var(--ink)
 .contact a{color:#9af1d1}
 footer{padding:23px 0;background:#0b1320;color:#aeb9c6;font-size:.85rem}
 
+.marquee{
+  overflow:hidden;
+  background:#101a2b;
+  color:#fff;
+  padding:22px 0;
+  border-top:1px solid #26354b;
+  border-bottom:1px solid #26354b;
+}
+.marquee-track{
+  display:flex;
+  width:max-content;
+  animation:marquee-scroll 35s linear infinite;
+}
+.marquee-group{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  padding-right:30px;
+  white-space:nowrap;
+}
+.marquee-group span{
+  font-size:clamp(1.1rem,2.5vw,1.8rem);
+  font-weight:900;
+  letter-spacing:.04em;
+}
+.marquee-group .accent,.marquee-group i{
+  color:#62e2b7;
+}
+.marquee-group i{font-style:normal}
+@keyframes marquee-scroll{
+  to{transform:translateX(-50%)}
+}
+.activity-status{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  margin-top:18px;
+  padding:10px 15px;
+  border:1px solid #62e2b7;
+  border-radius:30px;
+  color:#62e2b7;
+  font-size:.78rem;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.activity-dot{
+  width:9px;
+  height:9px;
+  background:#62e2b7;
+  border-radius:50%;
+  box-shadow:0 0 10px #62e2b7;
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track{animation:none}
+}
+  
 @media(max-width:760px){
 .hero-grid,.skills{grid-template-columns:1fr}
 .profile{max-width:370px;transform:none}
@@ -149,6 +205,35 @@ section{padding:55px 0}
 </div>
 </section>
 
+  <div class="activity-status">
+  <span class="activity-dot"></span>
+  ACTIVELY LEARNING & OPEN TO OPPORTUNITIES
+</div>
+<p style="margin-top:12px;color:#aab6c8;font-weight:600;">
+  Driven by curiosity. Powered by creativity. Committed to quality.
+</p>
+
+<section class="marquee" aria-label="Professional values and services">
+  <div class="marquee-track">
+    <div class="marquee-group">
+      <span>ALWAYS LEARNING</span><i>✳</i>
+      <span class="accent">ALWAYS IMPROVING</span><i>✳</i>
+      <span>CREATIVE THINKING</span><i>✳</i>
+      <span class="accent">QUALITY EXECUTION</span><i>✳</i>
+      <span>DESIGN & TECHNOLOGY</span><i>✳</i>
+      <span class="accent">TURNING IDEAS INTO REAL SOLUTIONS</span><i>✳</i>
+    </div>
+    <div class="marquee-group" aria-hidden="true">
+      <span>ALWAYS LEARNING</span><i>✳</i>
+      <span class="accent">ALWAYS IMPROVING</span><i>✳</i>
+      <span>CREATIVE THINKING</span><i>✳</i>
+      <span class="accent">QUALITY EXECUTION</span><i>✳</i>
+      <span>DESIGN & TECHNOLOGY</span><i>✳</i>
+      <span class="accent">TURNING IDEAS INTO REAL SOLUTIONS</span><i>✳</i>
+    </div>
+  </div>
+</section>
+  
 <section id="about">
 <div class="wrap">
 <div class="kicker">About me</div>
